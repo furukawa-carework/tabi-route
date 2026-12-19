@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>旅のしおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1a24);--ink:light-dark(#14232e,#e8f0f5);--sub:light-dark(#4d6170,#a9bccb);
+--sea:light-dark(#1f6fb2,#5aa9e6);--sea2:light-dark(#e7f2fb,#13283a);--line:light-dark(#d4e2ee,#26405a);
+--acc:#ff6a3d;--acc2:light-dark(#fff0ea,#3a1d12);--card:light-dark(#ffffff,#112230);
+--see:#1f6fb2;--eat:#e0742a;--onsen:#c4457a;--shop:#7a5bc4;--rest:#5d7a8c;--stay:#ff6a3d;--go:#18866b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header{position:relative;background:linear-gradient(#7cc6ef,#bfe6fa);overflow:hidden}
+header svg{display:block;width:100%;height:clamp(150px,34vw,240px)}
+header .t{position:absolute;left:0;right:0;top:clamp(14px,3vw,30px)}
+header h1{font-size:clamp(32px,7vw,48px);font-weight:800;color:#0f3552}
+header p{margin:6px 0 0;color:#0f3552;font-weight:600;font-size:15px}
+:root[data-theme=dark] header,:root:not([data-theme=light]) header{}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:linear-gradient(#0f2740,#29496b)}:root:not([data-theme=light]) header h1,:root:not([data-theme=light]) header p{color:#f2f7fb}}
+:root[data-theme=dark] header{background:linear-gradient(#0f2740,#29496b)}:root[data-theme=dark] header h1,:root[data-theme=dark] header p{color:#f2f7fb}
+form{background:var(--sea2);padding:20px 0 26px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+.row .sw{height:48px;width:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+label.f{display:block;font-weight:700;font-size:14px;color:var(--sub);margin:14px 0 6px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;cursor:pointer;user-select:none}
+.chips input:checked+span{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}
+.chips input:focus-visible+span,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details.more{margin-top:14px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--sea);min-height:44px;display:flex;align-items:center}
+.ws{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px}
+.ws input{width:22px;height:22px}
+.go{display:block;width:100%;margin-top:20px;min-height:56px;border:0;border-radius:16px;background:var(--acc);color:#fff;font:800 19px "M PLUS Rounded 1c",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 #c94a22}
+.go:disabled{opacity:.6;cursor:wait}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.p{background:var(--sea);border-color:var(--sea);color:#fff}
+.note{font-size:13px;color:var(--sub)}
+.msg{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--acc2);font-size:15px}
+.msg:empty{display:none}
+#wait{display:none;padding:26px 0}
+#wait.on{display:block}
+.road{position:relative;height:46px;border-radius:23px;background:#3b4a55;overflow:hidden}
+.road::after{content:"";position:absolute;z-index:0;left:0;right:0;top:22px;border-top:2px dashed #f4f4f4}
+.road .car{position:absolute;z-index:1;top:7px;left:0;width:56px;height:32px;animation:drive 3.2s linear infinite}
+@keyframes drive{from{transform:translateX(-60px)}to{transform:translateX(min(800px,92vw))}}
+@media(prefers-reduced-motion:reduce){.road .car{animation:none;left:40%}}
+#wait p{margin:10px 0 0;font-weight:700}
+.pbar{height:10px;margin-top:12px;border-radius:5px;background:var(--sea2);overflow:hidden}
+.pbar span{display:block;height:100%;width:0;background:var(--acc);border-radius:5px;transition:width .8s linear}
+@media(prefers-reduced-motion:reduce){.pbar span{transition:none}}
+#res{padding:8px 0 30px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px}
+.tabs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan h2{font-size:clamp(28px,6vw,40px);margin-top:14px}
+.plan .idea{margin:8px 0 4px;font-size:17px}
+.plan .dist{font-weight:700;color:var(--sea)}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:16px 0;padding:14px;border-radius:16px;background:var(--sea2)}
+.strip b{padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.strip b.s{background:var(--stay);border-color:var(--stay);color:#fff}
+.strip b.e{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.strip i{font-style:normal;color:var(--sub)}
+.day{margin:22px 0;border-top:4px solid var(--sea);padding-top:12px}
+.day h3{font-size:22px}
+.day h3 small{font:700 15px system-ui,sans-serif;color:var(--sub);margin-left:6px}
+ol.tl{list-style:none;margin:12px 0 0;padding:0}
+ol.tl li.mv{margin-left:58px;padding:6px 0 6px 18px;border-left:3px dotted var(--line);font-size:14px;color:var(--sub)}
+ol.tl li.st{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;padding:6px 0}
+.tm{font-weight:800;font-variant-numeric:tabular-nums;padding-top:2px}
+.bx{border-left:5px solid var(--k,var(--see));padding:4px 0 4px 12px}
+.bx .k{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--k,var(--see));border-radius:6px;padding:0 7px;margin-right:6px;vertical-align:2px}
+.bx .n{font-weight:800;font-size:17px}
+.bx .a{font-size:13px;color:var(--sub)}
+.bx p{margin:2px 0 0;font-size:15px}
+.stay{margin:12px 0 0;padding:14px;border-radius:14px;background:var(--acc2);border:1px solid var(--acc)}
+.stay .h{font-weight:800;color:var(--acc);font-size:14px}
+.stay .ar{font:800 20px "M PLUS Rounded 1c",system-ui,sans-serif;margin:2px 0}
+.stay p{margin:4px 0 0;font-size:15px}
+a.map{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--sea);font-weight:700}
+.tips{margin:22px 0;padding:14px 16px;border-radius:14px;background:var(--sea2)}
+.tips h3{font-size:18px}
+.tips ul{margin:6px 0 0;padding-left:1.2em}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.fix{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:6px}
+.src{margin-top:16px;font-size:14px}
+.src a{color:var(--sea);overflow-wrap:anywhere}
+#saved{padding:22px 0 40px;border-top:1px solid var(--line)}
+#saved h2{font-size:24px}
+#saved ul{list-style:none;padding:0;margin:10px 0 0}
+#saved li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+#saved li .ti{font-weight:700}
+#saved li .d{font-size:13px;color:var(--sub)}
+dialog{border:0;border-radius:16px;padding:20px;max-width:340px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog .acts{justify-content:flex-end;margin:16px 0 0}
+.pt{margin:4px 0;font-weight:700;color:var(--acc)}
+.rain{color:var(--see);font-size:14px!important}
+.ed{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 17px}
+.ed .btn{min-height:40px;padding:4px 12px;font-size:14px}
+.btn:disabled{opacity:.4}
+.btn.ok{display:inline-flex;align-items:center;border-color:var(--go);color:var(--go);cursor:default}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.cost,.items,.rec{margin:22px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--line)}
+.cost h3,.items h3{font-size:18px}
+.cost .tot{color:var(--acc);font-size:22px;margin-left:6px}
+.items small{font:700 14px system-ui,sans-serif;color:var(--sub);margin-left:6px}
+.cr{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.cr b{font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:6px;background:var(--sea2);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--sea);border-radius:6px}
+.items ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 12px}
+.items label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.items input{width:22px;height:22px;flex:none}
+.items input:checked+span{text-decoration:line-through;color:var(--sub)}
+.rec{background:var(--sea2);border:0}
+.wl{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}
+.wl input{width:22px;height:22px}
+.wb{display:inline-block;font-size:12px;background:var(--go);color:#fff;border-radius:6px;padding:0 6px;vertical-align:2px}
+.ch{font-size:clamp(26px,5vw,34px);margin-top:14px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin:14px 0}
+.cc{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card);display:flex;flex-direction:column;gap:4px}
+.cc h3{font-size:19px}
+.cc p{margin:2px 0 6px;font-size:15px}
+.cc dl{margin:8px 0;font-size:14px;display:grid;grid-template-columns:4em minmax(0,1fr);gap:4px 8px}
+.cc dt{color:var(--sub);font-weight:700}.cc dd{margin:0}
+.cc .btn{margin-top:auto}
+.today h2{font-size:clamp(26px,6vw,36px);margin-top:4px}
+.dsel{margin:12px 0 4px}
+.dt{font-weight:700;color:var(--sub);margin:4px 0}
+ol.tdl{list-style:none;margin:10px 0;padding:0}
+ol.tdl li{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--card)}
+ol.tdl li.dn{opacity:.55}
+ol.tdl li.nx{border:3px solid var(--acc)}
+.nl{font-weight:800;color:var(--acc);font-size:14px}
+.mvt{font-size:14px;color:var(--sub);margin-bottom:4px}
+.row2{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px}
+.today .bx .n{font-size:20px}
+.vt{margin-top:6px;min-height:36px;padding:2px 12px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--sub);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.vt.on{border:1px solid var(--go);background:var(--go);color:#fff}
+.bx .vt{display:block}
+#places{padding:22px 0;border-top:1px solid var(--line)}
+#places h2{font-size:24px}
+.pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pl span{display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 12px;border-radius:999px;background:var(--sea2);font-size:15px}
+.pl button{min-width:40px;min-height:40px;border:0;background:transparent;color:var(--sub);font-size:18px;cursor:pointer}
+#g-want .wg{margin:10px 0 0}
+#g-want .wh{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 6px}
+.wn{margin-left:8px;color:var(--acc)}
+.row.tr span{width:48px}
+.ti{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px}
+input[type=time]{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.tx{border:0;background:transparent;color:var(--sub);font-size:20px;cursor:pointer;min-height:44px}
+.shr{margin:0 0 22px;padding:14px 16px;border-radius:14px;border:2px solid var(--go)}
+.shr h3{font-size:18px;color:var(--go)}
+.shr p{margin:6px 0 0;font-size:15px}
+.shr textarea{margin-top:10px;min-height:0;font-size:13px;color:var(--sub);word-break:break-all}
+.shr .acts{margin:10px 0 0}
+.meta{margin:6px 0 0;font-size:15px;color:var(--sub);font-weight:700}
+.ro{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:var(--sea2);font-size:14px;color:var(--sub)}
+.empty{padding:30px 0 50px}
+.empty h2{font-size:26px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d8fd0"/><stop offset="1" stop-color="#1a6aa8"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c8fae"/><stop offset="1" stop-color="#9fbad0"/></linearGradient>
+</defs>
+<path d="M430 150 L540 62 Q550 55 560 62 L680 150Z" fill="url(#mt)"/>
+<path d="M520 78 L540 62 Q550 55 560 62 L580 78 Q566 86 552 78 Q538 88 520 78Z" fill="#fff"/>
+<path d="M600 150 Q660 100 720 112 Q770 120 800 104 L800 150Z" fill="#87a9c4"/>
+<path d="M0 150 L800 150 L800 240 L0 240Z" fill="url(#sea)"/>
+<path d="M0 132 Q120 112 240 140 Q330 160 420 150 L420 240 L0 240Z" fill="#3f9c6d"/>
+<path d="M0 160 Q140 140 260 170 Q350 192 430 184 L520 240 L0 240Z" fill="#2e8259"/>
+<path d="M-10 236 C120 200 200 214 280 196 S420 168 470 186 S560 222 640 240" fill="none" stroke="#3b4a55" stroke-width="22" stroke-linecap="round"/>
+<path d="M-10 236 C120 200 200 214 280 196 S420 168 470 186 S560 222 640 240" fill="none" stroke="#f3f3f3" stroke-width="2" stroke-dasharray="12 12"/>
+<g transform="translate(248 176)">
+<ellipse cx="22" cy="22" rx="26" ry="4" fill="#0003"/>
+<path d="M2 16 Q2 8 10 8 L14 2 Q16 0 20 0 L32 0 Q36 0 38 3 L42 8 Q48 8 48 14 L48 18 L2 18Z" fill="#ff6a3d"/>
+<path d="M16 3 L22 3 L22 8 L13 8Z M25 3 L33 3 L37 8 L25 8Z" fill="#cfeaff"/>
+<circle cx="13" cy="18" r="5" fill="#222"/><circle cx="38" cy="18" r="5" fill="#222"/>
+<circle cx="13" cy="18" r="2" fill="#bbb"/><circle cx="38" cy="18" r="2" fill="#bbb"/>
+</g>
+<g transform="translate(560 166)">
+<path d="M14 34 Q14 22 4 14 A14 14 0 1 1 24 14 Q14 22 14 34Z" fill="#ff6a3d"/>
+<circle cx="14" cy="10" r="5" fill="#fff"/>
+</g>
+<path d="M440 200 q10 -6 20 0 t20 0 M600 196 q10 -6 20 0 t20 0 M680 214 q10 -6 20 0 t20 0" fill="none" stroke="#ffffff88" stroke-width="2"/>
+</svg>
+<div class="t"><div class="wrap"><h1 id="ttl">旅のしおり</h1><p id="sub">送ってもらった旅の予定です（見るだけ）</p></div></div>
+</header>
+<div class="wrap">
+<div id="res"><p class="msg">読みこんでいます…</p></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIND={start:['出発','--go'],goal:['到着','--go'],see:['見る','--see'],eat:['食べる','--eat'],onsen:['温泉','--onsen'],shop:['買う','--shop'],rest:['休けい','--rest'],stay:['泊まる','--stay']};
+const LAST='tabi-share-last';
+const yen=n=>(+n||0).toLocaleString('ja-JP')+'円';
+const ptName=s=>[s.name,s.area].filter(Boolean).join(' ');
+let T=null,key='',M={check:{},done:{}},view='plan',day=0;
+
+/* リンクの中の案を読む（z＝ちぢめたもの、j＝そのまま） */
+function unb64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function unpack(d){
+ const t=d[0],u=unb64(d.slice(1));
+ let by=u;
+ if(t==='z'){
+  if(!window.DecompressionStream)throw new Error('old');
+  by=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+ else if(t!=='j')throw new Error('form');
+ const o=JSON.parse(new TextDecoder().decode(by));
+ if(!o||!o.p||!Array.isArray(o.p.days))throw new Error('form');
+ return o}
+const hsh=s=>[...s].reduce((h,c)=>(((h*33)>>>0)^c.charCodeAt(0))>>>0,5381).toString(36);
+function loadMarks(){try{M={check:{},done:{},...JSON.parse(localStorage.getItem('tabi-share-'+key)||'{}')}}catch(e){M={check:{},done:{}}}}
+function saveMarks(){try{localStorage.setItem('tabi-share-'+key,JSON.stringify(M))}catch(e){}}
+
+function goUrl(s){const u=new URL('https://www.google.com/maps/dir/');u.searchParams.set('api','1');u.searchParams.set('destination',ptName(s));u.searchParams.set('travelmode',T.f.mode||'driving');return u.toString()}
+function mapUrl(d){
+ const pts=(d.stops||[]).map(ptName).filter(Boolean);if(pts.length<2)return '';
+ const mode=T.f.mode||'driving',u=new URL('https://www.google.com/maps/dir/');
+ u.searchParams.set('api','1');u.searchParams.set('origin',pts[0]);u.searchParams.set('destination',pts[pts.length-1]);u.searchParams.set('travelmode',mode);
+ if(mode==='driving'&&pts.length>2)u.searchParams.set('waypoints',pts.slice(1,-1).slice(0,8).join('|'));
+ return u.toString()}
+function strip(p){
+ const out=[];
+ (p.days||[]).forEach(d=>(d.stops||[]).forEach(s=>{if(!s.name)return;if(out.length&&out[out.length-1].n===s.name)return;out.push({n:s.name,k:s.kind})}));
+ return out.map(x=>`<b class="${x.k==='stay'?'s':(x.k==='start'||x.k==='goal')?'e':''}">${esc(x.n)}${x.k==='stay'?'（泊）':''}</b>`).join('<i>→</i>')}
+function stopBox(s){
+ const k=KIND[s.kind]||KIND.see;
+ return `<div class="bx" style="--k:var(${k[1]})"><span class="k">${k[0]}</span><span class="n">${esc(s.name)}</span>${s.stay?`<span class="a">　${esc(s.stay)}</span>`:''}<div class="a">${esc(s.area)}</div>${s.note?`<p>${esc(s.note)}</p>`:''}${s.rain?`<p class="rain">雨なら：${esc(s.rain)}</p>`:''}</div>`}
+function stayBox(d){return d.stay&&d.stay.area?`<div class="stay"><div class="h">この辺に泊まる</div><div class="ar">${esc(d.stay.area)}</div>${d.stay.why?`<p>${esc(d.stay.why)}</p>`:''}${d.stay.tip?`<p class="note">宿えらび：${esc(d.stay.tip)}</p>`:''}</div>`:''}
+function dayHtml(d,di){
+ const stops=(d.stops||[]).map(s=>`${s.move?`<li class="mv">${esc(s.move)}</li>`:''}<li class="st"><div class="tm">${esc(s.time)}</div><div>${stopBox(s)}</div></li>`).join('');
+ const mu=mapUrl(d);
+ return `<section class="day"><h3>${esc(d.day||di+1)}日目<small>${esc(d.title)}</small></h3><ol class="tl">${stops}</ol>${stayBox(d)}${mu?`<a class="map" href="${esc(mu)}" target="_blank" rel="noopener">この日の道順を地図で見る →</a>`:''}</section>`}
+function costHtml(p){
+ const c=p.cost;if(!c||!Array.isArray(c.items)||!c.items.length)return '';
+ const tot=+c.total||c.items.reduce((a,x)=>a+(+x.yen||0),0),mx=Math.max(1,...c.items.map(x=>+x.yen||0));
+ return `<div class="cost"><h3>費用の目安 <span class="tot">${yen(tot)}</span></h3><p class="note">全員分の合計のおおよその金額です。</p>${c.items.map(x=>`<div class="cr"><span>${esc(x.name)}</span><div class="bar"><span style="width:${Math.round((+x.yen||0)/mx*100)}%"></span></div><b>${yen(x.yen)}</b></div>`).join('')}</div>`}
+function itemsHtml(p,only){
+ const it=(p.items||[]).filter(Boolean);if(!it.length)return '';
+ const ck=M.check,list=it.map((x,i)=>({x,i})).filter(o=>!only||!ck[o.x]),dn=it.filter(x=>ck[x]).length;
+ if(only&&!list.length)return `<div class="items"><h3>持ち物</h3><p>全部そろっています。</p></div>`;
+ return `<div class="items"><h3>${only?'まだの持ち物':'持ち物'} <small>${dn}/${it.length}</small></h3><ul>${list.map(o=>`<li><label><input type="checkbox" data-chk="${o.i}" ${ck[o.x]?'checked':''}><span>${esc(o.x)}</span></label></li>`).join('')}</ul></div>`}
+function route(f){return `${esc(f.start)}${f.stime?' '+esc(f.stime)+'発':''} → ${esc(f.goal)}${f.gtime?' '+esc(f.gtime)+'着':''}・${esc(f.move)}・${esc(f.days)}${f.date?'・'+esc(f.date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日'))+'出発':''}`}
+function planHtml(p){
+ return `<article class="plan"><h2>${esc(p.name)}</h2><p class="meta">${route(T.f)}</p><p class="idea">${esc(p.idea)}</p>${p.point?`<p class="pt">${esc(p.point)}</p>`:''}<div class="dist">${esc(p.dist)}</div>
+<div class="strip">${strip(p)}</div>
+<div class="acts"><button type="button" class="btn p" data-act="today">旅の当日モード</button><button type="button" class="btn" data-act="copy" id="copyb">文にしてコピー</button></div>
+${(p.days||[]).map(dayHtml).join('')}
+${costHtml(p)}
+${itemsHtml(p,false)}
+${p.tips&&p.tips.length?`<div class="tips"><h3>気をつけること</h3><ul>${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
+${T.cut?`<p class="ro">送るときに、LINE に入るよう${esc(T.cut)}を省いています。</p>`:''}
+<p class="ro">これは送ってもらった旅の予定を見るだけのページです。持ち物のチェックと「着いた」の印は、このスマホ（パソコン）の中だけに残ります。</p>
+<p class="note">Claude が考えた案です。営業時間・休みの日・料金・道の状況は変わるので、出発前に確かめてください。</p></article>`}
+function autoDay(p){
+ const n=(p.days||[]).length;
+ if(T.f.date){const [y,m,d]=T.f.date.split('-').map(Number);const t=new Date();const k=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(y,m-1,d))/864e5);if(k>=0&&k<n)return k}
+ return day<n?day:0}
+function todayHtml(p){
+ const days=p.days||[];if(day>=days.length)day=0;
+ const d=days[day]||{stops:[]};
+ const nx=(d.stops||[]).findIndex((s,i)=>!M.done[day+'-'+i]);
+ return `<div class="today"><div class="acts"><button type="button" class="btn" data-act="back">← 予定の画面にもどる</button></div>
+<h2>${esc(p.name)}</h2><div class="chips dsel">${days.map((x,i)=>`<button type="button" class="btn${i===day?' p':''}" data-act="day" data-i="${i}">${esc(x.day||i+1)}日目</button>`).join('')}</div>
+<p class="dt">${esc(d.title)}</p>
+<ol class="tdl">${(d.stops||[]).map((s,i)=>{const dn=!!M.done[day+'-'+i];return `<li class="${dn?'dn':''}${i===nx?' nx':''}">${i===nx?'<div class="nl">つぎはここ</div>':''}${s.move&&!dn?`<div class="mvt">${esc(s.move)}</div>`:''}<div class="row2"><div class="tm">${esc(s.time)}</div>${stopBox(s)}</div><div class="acts" style="margin:8px 0 0">${i===nx&&s.kind!=='start'?`<a class="btn p" href="${esc(goUrl(s))}" target="_blank" rel="noopener">ここへの道順（今いる所から）</a>`:''}<button type="button" class="btn" data-act="done" data-i="${i}">${dn?'済み ✓（もどす）':'着いた・済んだ'}</button></div></li>`}).join('')}</ol>
+${stayBox(d)}
+${itemsHtml(p,true)}</div>`}
+function render(){
+ if(!T){$('res').innerHTML=`<div class="empty"><h2>旅の予定がありません</h2><p>このページは、送ってもらった旅の予定を見るためのものです。LINE やメールで届いたリンクから開いてください。</p></div>`;return}
+ $('res').innerHTML=view==='today'?todayHtml(T.p):planHtml(T.p)}
+function planText(){
+ const f=T.f,p=T.p,L=[`【${p.name}】${f.start}${f.stime?' '+f.stime+'発':''}→${f.goal}${f.gtime?' '+f.gtime+'着':''}・${f.move}・${f.days}`,p.idea,p.dist,''];
+ (p.days||[]).forEach((d,i)=>{L.push(`■${d.day||i+1}日目 ${d.title||''}`);(d.stops||[]).forEach(s=>{if(s.move)L.push(`　↓ ${s.move}`);L.push(`${s.time||''} ${s.name}（${s.area||''}）${s.note?' '+s.note:''}`);if(s.rain)L.push(`　雨なら：${s.rain}`)});if(d.stay&&d.stay.area)L.push(`泊まる：${d.stay.area}`);L.push('')});
+ if(p.cost&&p.cost.items)L.push('費用の目安：'+p.cost.items.map(x=>`${x.name} ${yen(x.yen)}`).join('／')+`（合計 約${yen(p.cost.total||p.cost.items.reduce((a,x)=>a+(+x.yen||0),0))}）`);
+ if(p.items&&p.items.length)L.push('持ち物：'+p.items.join('、'));
+ if(p.tips&&p.tips.length)L.push('気をつけること：'+p.tips.join('／'));
+ return L.join('\n')}
+const top=()=>window.scrollTo({top:$('res').offsetTop-8,behavior:'smooth'});
+$('res').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act,i=+b.dataset.i;
+ if(a==='today'){view='today';day=autoDay(T.p);render();top()}
+ else if(a==='back'){view='plan';render();top()}
+ else if(a==='day'){day=i;render()}
+ else if(a==='done'){const k=day+'-'+i;if(M.done[k])delete M.done[k];else M.done[k]=1;saveMarks();render()}
+ else if(a==='copy'){try{await navigator.clipboard.writeText(planText());b.textContent='コピーしました'}catch(err){b.textContent='コピーできませんでした'}setTimeout(()=>{const c=$('copyb');if(c)c.textContent='文にしてコピー'},2000)}
+});
+$('res').addEventListener('change',e=>{
+ const t=e.target;if(t.dataset.chk==null)return;
+ const x=(T.p.items||[])[+t.dataset.chk];if(t.checked)M.check[x]=1;else delete M.check[x];saveMarks();
+ if(view==='today')render();else{const h=t.closest('.items').querySelector('small');if(h)h.textContent=`${Object.keys(M.check).length}/${(T.p.items||[]).length}`}});
+
+async function boot(){
+ let d=decodeURIComponent(location.hash.slice(1)).trim();
+ if(d){try{localStorage.setItem(LAST,d)}catch(e){}}
+ else{try{d=localStorage.getItem(LAST)||''}catch(e){}}
+ if(!d){T=null;render();return}
+ try{T=await unpack(d)}
+ catch(e){T=null;$('res').innerHTML=`<p class="msg">${e.message==='old'?'このブラウザでは開けません。Chrome か Safari を新しくしてから開いてください。':'リンクが読めませんでした。送ってもらったリンクが途中で切れていないか確かめてください（最後までコピーされていないと開けません）。'}</p>`;return}
+ T.f=T.f||{};key=hsh(d);loadMarks();view='plan';day=0;
+ document.title=(T.p.name||'旅')+'｜旅のしおり';$('ttl').textContent=T.p.name||'旅のしおり';$('sub').textContent=`${T.f.start||''} → ${T.f.goal||''}・${T.f.days||''}`;
+ render()}
+addEventListener('hashchange',boot);
+boot();
+}
+</script>
+</body>
+</html>
